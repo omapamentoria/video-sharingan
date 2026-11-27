@@ -29,6 +29,7 @@ deste repositório, servida em `https://raw.githubusercontent.com/omapamentoria/
 
 ## Avisos do dono
 - 19/11: o 1º lote já foi lançado pelo time como **lote Black Friday** (post próprio, ~17/11). Não postar "lançamento" do lote de novo; em legenda/arte, chamar de lote Black Friday. Preço, vagas e prazo só com dado real do dono.
+- 26/11: o post de 27/11 virou contagem "faltam 3 dias" do lote Black Friday (arte do dono como referência: vira em 30/11 às 23h59, vagas limitadas). Gerador: `python3 carrossel/contagem_bf.py <dia> <foto> <pasta>`.
 
 ## Rodada de DESEMPENHO (toda segunda no agendamento das 7h, e sempre que o dono pedir)
 Objetivo: medir o que trouxe **seguidores, comentários, compartilhamentos, salvamentos e curtidas** e usar isso no
