@@ -40,24 +40,43 @@ def gera(foto, saida):
 <div class="stack" style="top:520px"><div class="card"><h3><span class="n">1</span>Reunião toda semana</h3><p>Um encontro semanal para ajustar o cronograma, as metas e o que fazer na semana seguinte.</p></div>
 <div class="card"><h3><span class="n">2</span>Um mentor para cada frente</h3><p>Um mentor cuida dos seus <b>simulados</b>. O outro cuida do seu <b>planejamento</b>. Eles se revezam: semana azul e semana branca.</p></div></div>""")
     S.append("""
+<div class="c" style="top:200px"><span class="tag">PLATAFORMA INTELIGENTE</span></div>
+<div class="h1" style="top:290px;text-align:center">Ela mostra onde<br>você está errando</div>
+<div class="stack" style="top:530px">
+<div class="card"><h3><span class="n">1</span>Lê os seus erros</h3><p>Identifica exatamente o que você está errando, direto das questões que você resolve.</p></div>
+<div class="card"><h3><span class="n">2</span>Indica o que estudar</h3><p>Aponta os assuntos para estudar a partir da <b>prevalência de cada assunto na prova</b>.</p></div>
+<div class="card"><h3><span class="n">3</span>Mostra a sua evolução</h3><p>Cronograma, aulas, intensivões e gráficos de desempenho no mesmo lugar.</p></div></div>""")
+    S.append("""
+<div class="c" style="top:200px"><span class="tag">BANCO DE QUESTÕES</span></div>
+<div class="c num" style="top:320px;font-size:240px;letter-spacing:-8px">+70 mil</div>
+<div class="c" style="top:590px;font-size:56px;font-weight:800">questões para treinar</div>
+<div class="stack" style="top:720px">
+<div class="card"><h3>Todas com gabarito comentado</h3><p>Errou? Você entende o porquê na hora.</p></div>
+<div class="card"><h3>Simulados dentro da plataforma</h3><p>Monte e faça simulados sem sair de lá.</p></div></div>""")
+    S.append("""
+<div class="c" style="top:200px"><span class="tag">SIMULADOS</span></div>
+<div class="h1" style="top:290px;text-align:center">Treino de prova<br>de verdade</div>
+<div class="stack" style="top:560px">
+<div class="card"><h3>Presencial, perto das provas</h3><p>Aplicação de <b>simulados presenciais</b> próximo dos vestibulares, para chegar no dia com ritmo de prova.</p></div><div class="card"><h3>Online, o ano todo</h3><p>Simulados dentro da plataforma, com resultado e análise de desempenho.</p></div></div>""")
+    S.append("""
+<div class="c" style="top:200px"><span class="tag">SUPORTE</span></div>
+<div class="c num" style="top:290px;font-size:330px;letter-spacing:-10px">24h</div>
+<div class="c" style="top:620px;font-size:60px;font-weight:800;line-height:1.1">suporte todos os dias<br>pelo WhatsApp</div>
+<div class="stack" style="top:820px">
+<div class="card"><h3>Nos grupos com os seus mentores</h3><p>Dúvida no meio da semana? Você não espera a próxima reunião.</p></div></div>""")
+    S.append("""
 <div class="c" style="top:200px"><span class="tag">REDAÇÃO</span></div>
 <div class="h1" style="top:290px;text-align:center">Redação corrigida<br>toda semana</div>
 <div class="stack" style="top:520px">
-<div class="card"><h3><span class="n">1</span>Você escreve</h3><p>Uma redação por semana, no ritmo da prova.</p></div>
+<div class="card"><h3><span class="n">1</span>Você escreve</h3><p>Toda semana, no ritmo da prova.</p></div>
 <div class="card"><h3><span class="n">2</span>Recebe a correção</h3><p>Com o retorno do que melhorar.</p></div>
 <div class="card"><h3><span class="n">3</span>Ajusta na próxima</h3><p>Redação também se treina com método.</p></div></div>""")
     S.append("""
-<div class="c" style="top:200px"><span class="tag">PLATAFORMA INTELIGENTE</span></div>
-<div class="h1" style="top:290px;text-align:center">Tudo num lugar só</div>
-<div class="stack" style="top:410px"><div class="card"><h3>+26 mil questões</h3><p>Banco de questões com filtro por <b>matéria e assunto</b>.</p></div>
-<div class="card"><h3>Seu cronograma</h3><p>O que estudar em cada semana, montado para você.</p></div>
-<div class="card"><h3>Simulados e desempenho</h3><p>Resultados e gráficos para ver sua evolução.</p></div><div class="card"><h3>Aulas e materiais</h3><p>Intensivões e fichas de revisão.</p></div></div>""")
-    S.append("""
 <div class="c" style="top:200px"><span class="tag">RESUMINDO</span></div>
 <div class="h1" style="top:290px;text-align:center;font-size:66px">Na Mentoria MAPA 2027<br>você tem:</div>
-<div style="position:absolute;left:120px;right:84px;top:500px"><ul class="chk">
-<li>Reunião de mentoria toda semana</li><li>2 mentores: simulados e planejamento</li><li>Redação corrigida toda semana</li>
-<li>Plataforma com +26 mil questões</li><li>Cronograma individual</li><li>Simulados com análise de desempenho</li><li>Intensivões e fichas</li></ul></div>""")
+<div style="position:absolute;left:120px;right:84px;top:480px"><ul class="chk">
+<li>Reunião de mentoria toda semana</li><li>2 mentores: simulados e planejamento</li><li>Plataforma que mostra seus erros</li>
+<li>+70 mil questões comentadas</li><li>Simulados online e presenciais</li><li>Suporte 24h no WhatsApp</li><li>Redação corrigida toda semana</li></ul></div>""")
     S.append("""
 <div class="c" style="top:250px"><span class="tag">LOTE BLACK FRIDAY</span></div>
 <div class="c" style="top:345px;font-size:100px;font-weight:800;line-height:1.02;letter-spacing:-2px">Tudo isso com<br>valor de<br>Black Friday.</div>
