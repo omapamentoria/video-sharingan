@@ -1,6 +1,6 @@
 """Publica UM post do Calendário de Posts MAPA no Instagram pela API oficial (Instagram API com login do Instagram).
 Uso: python3 publicar.py post.json   -> imprime JSON {"ok": true, "media_id": ..., "permalink": ...} ou {"ok": false, "erro": ...}
-post.json: {"tipo": "reel"|"carrossel", "legenda": "...", "midia": [urls públicas], "video_local": "caminho opcional do .mp4"}
+post.json: {"tipo": "reel"|"carrossel"|"imagem", "legenda": "...", "midia": [urls públicas], "video_local": "caminho opcional do .mp4"}
 Variável de ambiente: IG_ACCESS_TOKEN (opcionais: IG_USER_ID e IG_API_HOST; se faltarem, são descobertos pelo token).
 - Carrossel: cada imagem precisa de URL pública (JPG); até 10 imagens.
 - Reel: a Meta baixa o vídeo pelo link público (midia[0]); se falhar, tenta o upload direto (resumível)."""
@@ -62,6 +62,11 @@ def carrossel(p):
     cid = req("POST", f"{HOST}/{IG}/media", {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": p["legenda"]})["id"]
     return publica(cid)
 
+def imagem(p):
+    # Post de uma imagem só (JPG público).
+    cid = req("POST", f"{HOST}/{IG}/media", {"image_url": p["midia"][0], "caption": p["legenda"]})["id"]
+    return publica(cid)
+
 def reel(p):
     # Primeiro pelo link público (a Meta baixa o vídeo da branch instagram-midia). O upload direto dos bytes
     # (resumable) falhou com o token de usuário do sistema ("400 ProcessingFailedError") e fica só como reserva.
@@ -108,7 +113,7 @@ if __name__ == "__main__":
             ja = ja_publicado(p["legenda"])
             if ja:
                 print(json.dumps({"ok": True, "media_id": ja[0], "permalink": ja[1], "ja_estava_publicado": True})); sys.exit(0)
-            mid, link = (reel if p["tipo"] == "reel" else carrossel)(p)
+            mid, link = {"reel": reel, "imagem": imagem}.get(p["tipo"], carrossel)(p)
             print(json.dumps({"ok": True, "media_id": mid, "permalink": link or confere(mid), "tentativas": t + 1})); sys.exit(0)
         except SystemExit: raise
         except Exception as e:
