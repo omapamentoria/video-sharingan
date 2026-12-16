@@ -28,6 +28,7 @@ deste repositório, servida em `https://raw.githubusercontent.com/omapamentoria/
   se faltar, peça e não publique.
 
 ## Avisos do dono
+- 16/12: **só publicar o que o dono mandar.** Todos os posts que estavam agendados viraram `rascunho`. As rotinas das 7h (agendamento) e das 11h20 (notícia) foram desligadas. As rodadas de publicação/verificação só publicam posts que o dono pediu nesta conversa; não criar post, Reel, carrossel ou notícia por conta própria e não tirar nada de `rascunho`.
 - 19/11: o 1º lote já foi lançado pelo time como **lote Black Friday** (post próprio, ~17/11). Não postar "lançamento" do lote de novo; em legenda/arte, chamar de lote Black Friday. Preço, vagas e prazo só com dado real do dono.
 - 26/11: o post de 27/11 virou contagem "faltam 3 dias" do lote Black Friday (arte do dono como referência: vira em 30/11 às 23h59, vagas limitadas). Gerador: `python3 carrossel/contagem_bf.py <dia> <foto> <pasta>`.
 
