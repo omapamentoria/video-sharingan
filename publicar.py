@@ -110,7 +110,7 @@ if __name__ == "__main__":
         try:
             descobre()
             if not IG: raise RuntimeError("não achei a conta do Instagram ligada a este token")
-            ja = ja_publicado(p["legenda"])
+            ja = None if p.get("permitir_duplicado") else ja_publicado(p["legenda"])  # só quando o dono pede repetir
             if ja:
                 print(json.dumps({"ok": True, "media_id": ja[0], "permalink": ja[1], "ja_estava_publicado": True})); sys.exit(0)
             mid, link = {"reel": reel, "imagem": imagem}.get(p["tipo"], carrossel)(p)
