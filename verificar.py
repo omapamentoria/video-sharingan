@@ -3,7 +3,7 @@ Uso: python3 verificar.py posts.json   (todos os documentos de `posts`, cada um 
 Saída: JSON [{"id", "acao", "motivo"}] com o que a rodada de VERIFICAÇÃO deve fazer:
 - "publicar":    post agendado cujo horário já passou há mais de 10 min e ainda não saiu (rodada perdida/atrasada),
                  ou post em erro com menos de MAX_TENTATIVAS tentativas, ainda dentro do prazo do dia.
-- "republicar":  marcado como publicado, mas o post não existe mais na conta (confere pelo ig_media_id).
+- Post marcado como publicado que sumiu da conta NÃO é republicado (31/12: o dono apaga de propósito).
 - "marcar_publicado": o post já está na conta (mesma legenda), só o calendário não foi atualizado.
 - "perdido":     passou do prazo (23h do dia) sem sair, ou estourou MAX_TENTATIVAS. Reel perdido volta para o plano
                  (a rodada das 7h o escolhe de novo); carrossel/notícia perdido é avisado ao dono.
@@ -28,10 +28,7 @@ def main(posts):
         if not d.get("quando") or d.get("tipo") not in ("reel", "carrossel"): continue
         q = datetime.fromisoformat(d["quando"]); st = d.get("status"); tent = int(d.get("tentativas") or 0)
         prazo = q.replace(hour=PRAZO_HORA, minute=0, second=0)
-        if st == "publicado":
-            if p and d.get("ig_media_id") and agora - q < timedelta(days=3) and not p.confere(d["ig_media_id"]):
-                out.append({"id": d["id"], "acao": "republicar", "motivo": "marcado como publicado, mas não está na conta"})
-            continue
+        if st == "publicado": continue  # 31/12: post apagado pelo dono não volta
         if st not in ("agendado", "erro") or q > agora - timedelta(minutes=10): continue
         if p:
             try:

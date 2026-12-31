@@ -28,6 +28,7 @@ deste repositório, servida em `https://raw.githubusercontent.com/omapamentoria/
   se faltar, peça e não publique.
 
 ## Avisos do dono
+- 31/12: **post apagado não volta.** A verificação não republica mais posts que sumiram da conta; ela só tenta de novo os que deram erro ao publicar.
 - 16/12: **só publicar o que o dono mandar.** Todos os posts que estavam agendados viraram `rascunho`. As rotinas das 7h (agendamento) e das 11h20 (notícia) foram desligadas. As rodadas de publicação/verificação só publicam posts que o dono pediu nesta conversa; não criar post, Reel, carrossel ou notícia por conta própria e não tirar nada de `rascunho`.
 - 19/11: o 1º lote já foi lançado pelo time como **lote Black Friday** (post próprio, ~17/11). Não postar "lançamento" do lote de novo; em legenda/arte, chamar de lote Black Friday. Preço, vagas e prazo só com dado real do dono.
 - 26/11: o post de 27/11 virou contagem "faltam 3 dias" do lote Black Friday (arte do dono como referência: vira em 30/11 às 23h59, vagas limitadas). Gerador: `python3 carrossel/contagem_bf.py <dia> <foto> <pasta>`.
@@ -113,7 +114,7 @@ Objetivo: nenhum Reel ou carrossel fica sem sair. Se algo falhou, trabalhar até
      só tente de novo.
    - `marcar_publicado`: o post já está na conta; só atualize o documento (`status: "publicado"`, `ig_media_id`,
      `permalink`).
-   - `republicar`: o post sumiu da conta; publique de novo e atualize o documento.
+   - Post `publicado` que sumiu da conta: **não republicar** (o dono apaga de propósito).
    - `perdido`: `update` com `status: "perdido"` e o motivo em `erro`. Reel perdido volta para a fila do plano (a
      rodada das 7h o agenda de novo num dia livre). Carrossel ou notícia perdidos: avise o dono na resposta.
 2. Resposta: uma linha por item tratado; se não houver nada, responda "tudo publicado".
